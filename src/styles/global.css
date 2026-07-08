@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --color-ink: #13211f;
+  --color-muted: #62706d;
+  --color-paper: #f5f2ec;
+  --color-surface: #fffdf7;
+  --color-line: #dcd5c8;
+  --color-teal: #0b7770;
+  --color-blue: #294c60;
+  --color-moss: #71835f;
+  --color-gold: #d99a24;
+  --color-coral: #c75f4c;
+  --color-code: #18201f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold), white 35%);
+    color: var(--color-ink);
+  }
+
+  a,
+  button {
+    outline-offset: 4px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-coral);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: min(1120px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    color: var(--color-teal);
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      transform 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--color-teal);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #09645f;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+
+  .prose-content {
+    color: var(--color-ink);
+    font-size: 1.03rem;
+    line-height: 1.75;
+  }
+
+  .prose-content :where(h2, h3) {
+    margin-top: 2.25rem;
+    margin-bottom: 0.7rem;
+    font-weight: 850;
+    line-height: 1.15;
+  }
+
+  .prose-content h2 {
+    font-size: clamp(1.55rem, 4vw, 2.2rem);
+  }
+
+  .prose-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .prose-content p {
+    margin-block: 1rem;
+  }
+
+  .prose-content ul {
+    margin-block: 1rem;
+    padding-left: 1.2rem;
+  }
+
+  .prose-content li {
+    margin-block: 0.45rem;
+    padding-left: 0.25rem;
+  }
+
+  .prose-content a {
+    color: var(--color-teal);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .technical-grid {
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-line), transparent 40%) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-line), transparent 40%) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .case-card {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background:
+      linear-gradient(180deg, color-mix(in oklab, white, transparent 8%), var(--color-surface));
+    box-shadow: 0 18px 45px rgb(19 33 31 / 0.08);
+  }
+}

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/links';
+---
+
+<BaseLayout title="Page not found">
+  <section class="container-page grid min-h-[68svh] place-items-center py-20 text-center">
+    <div>
+      <p class="eyebrow">404</p>
+      <h1 class="mt-4 text-4xl font-black sm:text-6xl">This page is not here.</h1>
+      <p class="mt-5 text-lg leading-8 text-muted">The portfolio has moved on without this route.</p>
+      <a class="btn btn-outline mt-8" href={withBase('/')}>Return home</a>
+    </div>
+  </section>
+</BaseLayout>

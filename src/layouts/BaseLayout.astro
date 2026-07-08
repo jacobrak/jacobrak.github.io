@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { withBase } from '../lib/links';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} - ${profile.role}`,
+  description = profile.summary
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(withBase('/images/hero-workspace.png'), Astro.site)} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-paper text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-line/70 bg-surface/90 backdrop-blur">
+      <nav class="container-page flex min-h-16 items-center justify-between gap-4 py-3" aria-label="Main navigation">
+        <a class="flex items-center gap-3 font-extrabold" href={withBase('/')}>
+          <span class="grid size-9 place-items-center rounded-lg bg-ink text-sm text-white">{profile.initials}</span>
+          <span class="hidden text-sm sm:inline">{profile.name}</span>
+        </a>
+        <div class="flex items-center gap-1 text-sm font-bold text-muted sm:gap-3">
+          <a class="rounded-lg px-3 py-2 hover:bg-paper hover:text-ink" href={withBase('/#work')}>Work</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-paper hover:text-ink" href={withBase('/#skills')}>Skills</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-paper hover:text-ink" href={withBase('/#writing')}>Writing</a>
+          <a class="hidden rounded-lg px-3 py-2 hover:bg-paper hover:text-ink sm:inline" href={withBase('/#about')}>About</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-paper hover:text-ink" href={withBase('/#contact')}>Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="border-t border-line bg-surface py-8">
+      <div class="container-page flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; {new Date().getFullYear()} {profile.name}. Static portfolio built with Astro, Tailwind, Markdown, and MDX.</p>
+        <div class="flex gap-4 font-bold">
+          {profile.links.map((link) => <a class="hover:text-teal" href={link.href}>{link.label}</a>)}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

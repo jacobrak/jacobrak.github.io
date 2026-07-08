@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/links';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${project.data.title} - Jacob Rak`} description={project.data.summary}>
+  <article>
+    <header class="technical-grid border-b border-line bg-paper py-16 sm:py-20">
+      <div class="container-page">
+        <a class="inline-flex font-extrabold text-teal" href={withBase('/#work')}>Back to projects</a>
+        <div class="mt-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div>
+            <p class="mono-label max-w-max rounded-lg border border-line bg-surface px-3 py-2 font-bold text-muted">
+              CASE STUDY / {project.data.year}
+            </p>
+            <h1 class="mt-5 max-w-4xl text-4xl font-black leading-tight sm:text-6xl">{project.data.title}</h1>
+          </div>
+          <p class="max-w-3xl text-xl leading-8 text-muted">{project.data.summary}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-page grid gap-10 py-16 lg:grid-cols-[0.7fr_1.3fr]">
+      <aside class="space-y-5">
+        <section class="case-card p-5">
+          <h2 class="mono-label font-bold text-muted">TECH STACK</h2>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {project.data.stack.map((item) => (
+              <span class="rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-bold text-muted">{item}</span>
+            ))}
+          </div>
+        </section>
+
+        <section class="case-card p-5">
+          <h2 class="mono-label font-bold text-muted">RESULTS / IMPACT</h2>
+          <ul class="mt-4 space-y-3 text-sm leading-6 text-muted">
+            {project.data.impact.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="case-card p-5">
+          <h2 class="mono-label font-bold text-muted">LINKS</h2>
+          {project.data.links.length > 0 ? (
+            <div class="mt-4 flex flex-col gap-3">
+              {project.data.links.map((link) => (
+                <a class="font-extrabold text-teal" href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-4 text-sm leading-6 text-muted">GitHub or demo links can be added in this case study's frontmatter.</p>
+          )}
+        </section>
+      </aside>
+
+      <div class="case-card p-6 sm:p-8">
+        <div class="prose-content max-w-3xl">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

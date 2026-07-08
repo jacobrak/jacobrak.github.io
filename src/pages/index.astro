@@ -1,0 +1,202 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { profile } from '../data/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatYear, withBase } from '../lib/links';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const writing = (await getCollection('writing')).sort(
+  (a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime()
+);
+const featuredProjects = projects.filter((project) => project.data.featured);
+---
+
+<BaseLayout
+  title="Jacob Rak - Data Scientist & ML Engineer"
+  description="Stockholm-based Data Scientist and ML Engineer building practical AI systems, ML pipelines, and statistical workflows."
+>
+  <section class="technical-grid border-b border-line bg-paper">
+    <div class="container-page grid min-h-[82svh] gap-10 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-20">
+      <div>
+        <p class="mono-label max-w-max rounded-lg border border-line bg-surface px-3 py-2 font-bold text-muted">
+          STOCKHOLM / DATA SCIENCE / ML ENGINEERING
+        </p>
+        <h1 class="mt-7 max-w-3xl text-4xl font-black leading-[1.03] sm:text-6xl lg:text-7xl">
+          Data Scientist & ML Engineer building practical AI systems.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-muted sm:text-xl">
+          Based in Stockholm, I work across applied machine learning, MLOps, statistical analysis, LLM systems,
+          and data-driven decision support.
+        </p>
+        <p class="mt-5 max-w-2xl text-base leading-7 text-muted">{profile.summary}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="btn btn-primary" href={withBase('/#work')}>View Projects</a>
+          <a class="btn btn-secondary" href={profile.github}>GitHub</a>
+          <a class="btn btn-outline" href={withBase('/#contact')}>Contact</a>
+        </div>
+      </div>
+
+      <div class="case-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-line bg-code px-4 py-3 text-white">
+          <p class="mono-label font-bold text-white/80">jacob-rak/system-map</p>
+          <div class="flex gap-1.5" aria-hidden="true">
+            <span class="size-2.5 rounded-lg bg-coral"></span>
+            <span class="size-2.5 rounded-lg bg-gold"></span>
+            <span class="size-2.5 rounded-lg bg-teal"></span>
+          </div>
+        </div>
+        <div class="grid gap-5 p-5 sm:p-6">
+          <div class="grid gap-3 sm:grid-cols-3">
+            {['messy data', 'models', 'decisions'].map((step, index) => (
+              <div class="rounded-lg border border-line bg-paper p-4">
+                <p class="mono-label font-bold text-teal">0{index + 1}</p>
+                <p class="mt-3 text-lg font-black">{step}</p>
+                <p class="mt-2 text-sm leading-6 text-muted">
+                  {
+                    index === 0
+                      ? 'logs, experiments, product signals'
+                      : index === 1
+                        ? 'ML, LLMs, statistics, pipelines'
+                        : 'dashboards, forecasts, recommendations'
+                  }
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div class="relative rounded-lg border border-line bg-surface p-5">
+            <div class="absolute left-8 right-8 top-1/2 hidden h-px bg-line sm:block" aria-hidden="true"></div>
+            <div class="relative grid gap-4 sm:grid-cols-3">
+              {['ingest', 'train', 'measure'].map((node) => (
+                <div class="rounded-lg border border-line bg-code p-4 text-white">
+                  <p class="mono-label text-gold">pipeline.{node}()</p>
+                  <p class="mt-4 h-2 rounded-lg bg-white/15"></p>
+                  <p class="mt-2 h-2 w-2/3 rounded-lg bg-teal"></p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <pre class="overflow-x-auto rounded-lg bg-code p-4 text-sm leading-6 text-white"><code>{`metrics = evaluate(model, holdout)
+decisions = rank(actions, by=["impact", "confidence"])`}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-surface py-6">
+    <div class="container-page grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {profile.metrics.map((metric) => (
+        <div class="rounded-lg border border-line bg-paper px-4 py-4">
+          <p class="text-2xl font-black text-ink">{metric.value}</p>
+          <p class="mono-label mt-2 font-bold text-muted">{metric.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="work" class="bg-paper py-20">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Featured projects"
+        title="Case studies across ML pipelines, automation, and efficient model systems."
+        summary="Each project is written as a Markdown case study with the problem, architecture, technical decisions, impact, and lessons learned."
+      />
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="bg-surface py-20">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+      <SectionHeading
+        eyebrow="Skills"
+        title="Grouped around the work: modeling, measurement, infrastructure, and communication."
+        summary="The skill set combines statistical reasoning, applied ML, engineering discipline, and client-facing delivery."
+      />
+      <div class="grid gap-4 sm:grid-cols-2">
+        {profile.skillGroups.map((group) => (
+          <section class="rounded-lg border border-line bg-paper p-5">
+            <h3 class="text-lg font-black">{group.title}</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <span class="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-bold text-muted">{skill}</span>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="border-y border-line bg-paper py-20">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <SectionHeading
+        eyebrow="About"
+        title="Statistical reasoning, engineering execution, and client-ready communication."
+      />
+      <div class="space-y-5 text-lg leading-8 text-muted">
+        <p>
+          Jacob Rak is a Stockholm-based Data Scientist / Data Consultant with a Bachelor's in Statistics and
+          Economics from Stockholm University. His work sits between analysis and implementation: defining the
+          measurement problem, building the workflow, and explaining the recommendation clearly.
+        </p>
+        <p>
+          Recent work spans ML pipelines, automation systems, PEFT/LoRA experiments, A/B testing, anomaly detection,
+          and client recommendations. The throughline is practical decision support: built, deployed, analyzed,
+          automated, and measured with enough rigor to be trusted.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" class="bg-paper py-20">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Writing / notes"
+        title="Short technical notes from debugging, ML systems, and dashboard design."
+        summary="A lightweight notebook for things worth remembering: determinism, pipeline reproducibility, and decision support."
+      />
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        {writing.map((post) => (
+          <article class="rounded-lg border border-line bg-surface p-5 transition hover:border-teal/60">
+            <p class="mono-label font-bold text-muted">NOTE / {formatYear(post.data.publishedDate)}</p>
+            <h3 class="mt-3 text-xl font-black leading-tight">{post.data.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-muted">{post.data.summary}</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              {post.data.tags.map((tag) => (
+                <span class="rounded-lg bg-teal/10 px-2.5 py-1 text-xs font-bold text-teal">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-ink py-20 text-white">
+    <div class="container-page grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+      <div>
+        <p class="eyebrow text-gold">Contact</p>
+        <h2 class="mt-3 text-3xl font-black leading-tight sm:text-5xl">
+          Have messy data, a model idea, or a workflow that needs structure?
+        </h2>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-white/75">
+          Send a note with the problem shape, the available data, what is already working, and where the next version should land.
+        </p>
+        <div class="mt-6 grid gap-3 text-sm text-white/75 sm:grid-cols-3">
+          <p><span class="font-black text-white">Location:</span> {profile.location}</p>
+          <p><span class="font-black text-white">Role:</span> {profile.role}</p>
+          <p><span class="font-black text-white">Contact:</span> LinkedIn or GitHub</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row md:justify-end">
+        <a class="btn btn-primary" href={profile.linkedin}>LinkedIn</a>
+        <a class="btn border border-white/25 text-white hover:bg-white/10" href={profile.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
